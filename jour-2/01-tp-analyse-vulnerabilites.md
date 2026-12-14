@@ -40,20 +40,23 @@ sudo gvm-setup          # synchronise les flux : LONG, laisser tourner en arriè
 Pour **3 services** du tableau du Jour 1 (ex. vsftpd, Samba, Apache) :
 
 ```bash
-# Un exploit public existe-t-il déjà ? (base Exploit-DB, en local)
+# 1) La VERSION révèle la faille : méthode fiable sur cette cible Linux
+nmap -sV -p21,22,139,445,3306 <CIBLE>
+#    → vsftpd 2.3.4, Samba smbd 3.0.20-Debian, etc.
+
+# 2) Relier chaque version à ses failles connues (base Exploit-DB locale)
 searchsploit vsftpd 2.3.4
 searchsploit samba 3.0.20
-
-# Confirmer la vulnérabilité côté cible avec des scripts Nmap CIBLÉS
-nmap -p21 --script ftp-vsftpd-backdoor <CIBLE>
-nmap -p139,445 --script "smb-vuln-*" <CIBLE>
 ```
 
-> ⚠️ **Évitez `nmap --script vuln` sur le port 80.** Toute la catégorie `vuln` lance des dizaines de
-> scripts HTTP lourds qui **saturent la mémoire et peuvent faire planter Kali** (prévoir ≥ 4 Go de RAM,
-> cf. guide d'installation). Le web est déjà couvert par **Nikto** en partie B. Si vous tenez à lancer
-> la catégorie entière, bornez-la et excluez le 80 :
-> `nmap --script vuln --script-timeout 60s -p 21,139,445 <CIBLE>`.
+> 💡 **Les scripts `nmap --script vuln` / `smb-vuln-*` ciblent surtout Windows** et ne détectent PAS les
+> RCE Linux de Metasploitable (vsftpd, Samba usermap) : ils renvoient souvent « false » ou rien — alors
+> que la machine EST vulnérable (le TP 2 le prouvera). C'est un excellent point à montrer : **un scanner
+> muet ne prouve pas l'absence de faille.** Ici, on identifie par la **version** (`-sV`) et on recoupe
+> avec **searchsploit** et le **rapport OpenVAS** fourni.
+
+> ⚠️ N'utilisez jamais `--script vuln` sur le **port 80** : la catégorie lance des scripts HTTP lourds
+> qui peuvent **faire planter Kali** (prévoir ≥ 4 Go de RAM). Le web est couvert par **Nikto** (partie B).
 
 Relever, pour chaque service : la **CVE**, une courte description, et la **source** (Exploit-DB / NVD).
 
