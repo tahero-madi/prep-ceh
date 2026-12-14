@@ -21,11 +21,17 @@ par l'IP de la cible.
 
 ## Étapes
 
-1. Lancer **Wireshark** sur l'interface du laboratoire ; appliquer le filtre d'affichage `ftp` (ou `telnet`).
-2. Déclencher une connexion en clair vers la cible :
+> ⚙️ **Avant de commencer.** Les clients FTP/Telnet ne sont pas toujours installés sur Kali récent :
+> `sudo apt install -y ftp telnet`. Wireshark a besoin des droits de capture : lancez-le avec `sudo
+> wireshark` (ou assurez-vous que votre utilisateur est dans le groupe `wireshark`). L'interface du
+> labo est en général **eth0**.
+
+1. Lancer **Wireshark** sur l'interface du laboratoire (**eth0**) et démarrer la capture ; appliquer le
+   filtre d'affichage `ftp` (ou `telnet`).
+2. Déclencher une connexion en clair vers la cible, avec les identifiants connus (`msfadmin`/`msfadmin`) :
 
 ```bash
-# FTP (identifiants connus du TP 2)
+# FTP
 ftp <CIBLE>
 # ou Telnet
 telnet <CIBLE>
