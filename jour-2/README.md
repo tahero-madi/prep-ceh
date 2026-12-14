@@ -39,7 +39,7 @@ Deuxième journée (7 h, 9h–17h). Objectif : transformer la **carte** dressée
 | [`02-tp-exploitation.md`](02-tp-exploitation.md) | TP 2 — Metasploit (vsftpd), Hydra, John the Ripper |
 | [`03-tp-post-exploitation.md`](03-tp-post-exploitation.md) | TP 3 — élévation de privilèges + lecture des journaux |
 | [`04-tp-attaques-reseau.md`](04-tp-attaques-reseau.md) | TP 4 — sniffing d'identifiants en clair (Wireshark) |
-| [`rapports/`](rapports/) | Rapport OpenVAS de Metasploitable (fourni par le formateur) + corrigé des vulnérabilités |
+| [`rapports/`](rapports/) | Rapport OpenVAS de Metasploitable mis à disposition pour le TP 1 |
 | [`grille-compte-rendu.md`](grille-compte-rendu.md) | Modèle de compte rendu (rendu individuel, envoi Teams) + barème |
 | [`grille-compte-rendu.docx`](grille-compte-rendu.docx) | Même grille au format Word, à remplir et à rendre |
 

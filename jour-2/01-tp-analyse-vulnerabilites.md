@@ -30,8 +30,8 @@ sudo gvm-setup          # synchronise les flux : LONG, laisser tourner en arriè
 # plus tard : sudo gvm-check-setup   puis   sudo gvm-start
 ```
 
-> Le scan OpenVAS de Metasploitable utilisé aujourd'hui est **fourni par le formateur** dans
-> [`rapports/`](rapports/) (généré en amont). Inutile d'attendre votre propre installation pour travailler.
+> Le scan OpenVAS de Metasploitable utilisé aujourd'hui est **mis à disposition** dans
+> [`rapports/`](rapports/). Inutile d'attendre votre propre installation pour travailler.
 
 ---
 
@@ -72,10 +72,6 @@ Le rapport OpenVAS de la cible est déjà disponible — pas de scan à attendre
 ```bash
 nikto -h http://<CIBLE>
 ```
-
-> Le corrigé/secours est dans
-> [`rapports/reference-vulnerabilites-metasploitable2.md`](rapports/reference-vulnerabilites-metasploitable2.md)
-> si le rapport live n'est pas disponible.
 
 ## Partie C — Prioriser et vérifier
 

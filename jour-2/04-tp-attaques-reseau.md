@@ -10,7 +10,7 @@
 
 ## Périmètre
 
-Cible **unique** : **Metasploitable 2**. Démonstration dirigée sur le réseau du lab. Remplacer `<CIBLE>`
+Cible **unique** : **Metasploitable 2**. Capture sur le réseau du lab. Remplacer `<CIBLE>`
 par l'IP de la cible.
 
 > ℹ️ Avec deux machines sur un réseau NAT, on illustre ici le sniffing du **trafic que l'on génère
