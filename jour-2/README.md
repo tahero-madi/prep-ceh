@@ -49,6 +49,7 @@ Deuxième journée (7 h, 9h–17h). Objectif : transformer la **carte** dressée
 - [ ] Savoir lire un tableau ports / services / versions
 - [ ] Notions de hachage et de mot de passe
 - [ ] Snapshot de Metasploitable **restauré** et réseau vérifié (`ping` vers la cible OK)
+- [ ] **VM Kali à ≥ 4 Go de RAM** (2 cœurs conseillés) — sinon certains scans la font planter
 
 ## Rappel sur le réseau
 

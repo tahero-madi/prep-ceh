@@ -44,9 +44,16 @@ Pour **3 services** du tableau du Jour 1 (ex. vsftpd, Samba, Apache) :
 searchsploit vsftpd 2.3.4
 searchsploit samba 3.0.20
 
-# Confirmer la vulnérabilité côté cible avec les scripts Nmap
-nmap --script vuln -p 21,139,445,80 <CIBLE>
+# Confirmer la vulnérabilité côté cible avec des scripts Nmap CIBLÉS
+nmap -p21 --script ftp-vsftpd-backdoor <CIBLE>
+nmap -p139,445 --script "smb-vuln-*" <CIBLE>
 ```
+
+> ⚠️ **Évitez `nmap --script vuln` sur le port 80.** Toute la catégorie `vuln` lance des dizaines de
+> scripts HTTP lourds qui **saturent la mémoire et peuvent faire planter Kali** (prévoir ≥ 4 Go de RAM,
+> cf. guide d'installation). Le web est déjà couvert par **Nikto** en partie B. Si vous tenez à lancer
+> la catégorie entière, bornez-la et excluez le 80 :
+> `nmap --script vuln --script-timeout 60s -p 21,139,445 <CIBLE>`.
 
 Relever, pour chaque service : la **CVE**, une courte description, et la **source** (Exploit-DB / NVD).
 

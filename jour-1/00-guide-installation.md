@@ -59,6 +59,15 @@ Ajouter*).
 2. *Disque dur* → **Utiliser un fichier de disque dur virtuel existant** → sélectionner le `.vmdk` décompressé.
 3. Créer.
 
+### 3.3 Allouer la RAM (important)
+
+Avant le premier démarrage, **donner au moins 4 Go de RAM à la VM Kali** (VM éteinte → *Configuration /
+Settings → Système / Processors & Memory*). Les images Kali préconstruites sont souvent à 2 Go, ce qui
+est **insuffisant** pour certains outils : par exemple `nmap --script vuln` peut saturer la mémoire et
+**faire planter la VM**. 2 cœurs de processeur sont également recommandés.
+
+Metasploitable, elle, reste à 512–1024 Mo (cible légère).
+
 ---
 
 ## 4. Configurer le réseau (full NAT)
