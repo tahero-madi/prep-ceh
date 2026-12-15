@@ -54,6 +54,13 @@ searchsploit samba 3.0.20
 > que la machine EST vulnérable (le TP 2 le prouvera). C'est un excellent point à montrer : **un scanner
 > muet ne prouve pas l'absence de faille.** Ici, on identifie par la **version** (`-sV`) et on recoupe
 > avec **searchsploit** et le **rapport OpenVAS** fourni.
+>
+> 🔎 **À remarquer dans le rapport OpenVAS fourni :** il confirme bien la porte dérobée **vsftpd 2.3.4**
+> (critique) mais **ne remonte AUCUNE faille Samba** — alors qu'il s'est pourtant authentifié en SMB sur
+> le port 445. La faille **usermap (`CVE-2007-2447`)** n'y figure pas : c'est la preuve, avec un outil de
+> référence, qu'**un scanner — même OpenVAS — peut rester muet sur une faille bien réelle**. Seule la
+> **version** `Samba 3.0.20` + `searchsploit` la révèle. Gardez ce contraste pour votre faux positif / vos
+> recoupements.
 
 > ⚠️ N'utilisez jamais `--script vuln` sur le **port 80** : la catégorie lance des scripts HTTP lourds
 > qui peuvent **faire planter Kali** (prévoir ≥ 4 Go de RAM). Le web est couvert par **Nikto** (partie B).
@@ -64,9 +71,11 @@ Relever, pour chaque service : la **CVE**, une courte description, et la **sourc
 
 Le rapport OpenVAS de la cible est déjà disponible — pas de scan à attendre.
 
-1. Télécharger le rapport dans [`rapports/openvas-metasploitable2.pdf`](rapports/) (et le CSV s'il est
-   fourni, pour trier par CVSS dans un tableur).
-2. Parcourir les failles **« High »** et **« Critical »** ; repérer pour chacune la **CVE** et le **CVSS**.
+1. Ouvrir le rapport [`rapports/openvas-metasploitable2.pdf`](rapports/openvas-metasploitable2.pdf).
+2. Parcourir les failles **« Critical »** et **« High »** ; repérer pour chacune la **CVE** et le **CVSS**.
+   Le rapport en liste une dizaine de critiques (dont la porte dérobée **vsftpd 2.3.4** sur le port 6200,
+   le RCE **distcc** sur 3632, les services **r-\*** sur 512/513/514, PostgreSQL, VNC, MySQL…) et plusieurs
+   failles élevées (dont **UnrealIRCd** sur 6697). De quoi bâtir un top 5 sans difficulté.
 3. Lancer en direct le scanner web (rapide, aucune installation) :
 
 ```bash
@@ -82,6 +91,10 @@ nikto -h http://<CIBLE>
 
 > 💡 Un scanner **propose**, il ne **prouve** pas. Deux sources concordantes (scanner + searchsploit,
 > ou scanner + nmap vuln) valent mieux qu'une.
+>
+> 💡 Un même score peut varier selon la version du barème : OpenVAS note vsftpd **9.8 en CVSS v3**, tandis
+> que d'anciennes fiches citent **10.0 en CVSS v2**. Les deux sont justes — précisez la version dans votre
+> top 5, et restez cohérent d'une ligne à l'autre.
 
 ---
 
