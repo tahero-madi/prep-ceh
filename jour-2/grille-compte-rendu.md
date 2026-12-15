@@ -12,17 +12,19 @@ Rendre un compte rendu clair et **reproductible** : commandes exactes, captures 
 
 ## TP 1 — Analyse de vulnérabilités
 
-**Top 5 des vulnérabilités** (classées par CVSS décroissant)
+**Top 5 des vulnérabilités** (classées par gravité et exploitation réelle)
 
-| # | Service / version | CVE | CVSS | Sévérité | Confirmée par |
-| --- | --- | --- | --- | --- | --- |
-| 1 | | | | | |
-| 2 | | | | | |
-| 3 | | | | | |
-| 4 | | | | | |
-| 5 | | | | | |
+| # | Service / version | CVE | CVSS (vX) | KEV ? | EPSS | Sévérité | Confirmée par |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | | | | | | | |
+| 2 | | | | | | | |
+| 3 | | | | | | | |
+| 4 | | | | | | | |
+| 5 | | | | | | | |
 
 **Faux positif écarté** (lequel, et pourquoi) :
+
+**Priorisation** (le CVSS seul suffit-il, ou KEV/EPSS changent-ils l'ordre ?) :
 
 ## TP 2 — Exploitation & mots de passe
 
@@ -49,11 +51,13 @@ Rendre un compte rendu clair et **reproductible** : commandes exactes, captures 
 | | | |
 | | | |
 
-## TP 4 — Capture de trafic
+## TP 4 — Capture de trafic & MITM
 
-**Identifiants capturés en clair** (joindre la copie d'écran Wireshark) :
+**A — Identifiants capturés en clair** (copie d'écran Wireshark FTP + session SSH illisible en regard) :
 
-**Contre-mesure (1 phrase)** :
+**B — ARP poisoning** (cache ARP cible avant/après + paquet intercepté ; 2–3 lignes de démarche) :
+
+**Contre-mesures** (clair → chiffrement ; ARP poisoning → Dynamic ARP Inspection) :
 
 ---
 

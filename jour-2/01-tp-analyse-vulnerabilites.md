@@ -5,7 +5,7 @@
 ## Objectifs
 
 - Relier les **versions** relevées au Jour 1 à des **failles connues** (CVE).
-- Prioriser les failles avec le score **CVSS**.
+- Prioriser les failles avec le score **CVSS**, puis affiner avec **KEV** et **EPSS** (exploitation réelle).
 - Distinguer une faille **confirmée** d'un **faux positif**.
 
 ## Périmètre
@@ -96,17 +96,47 @@ nikto -h http://<CIBLE>
 > que d'anciennes fiches citent **10.0 en CVSS v2**. Les deux sont justes — précisez la version dans votre
 > top 5, et restez cohérent d'une ligne à l'autre.
 
+## Partie D — Priorisation réelle : KEV & EPSS
+
+Le **CVSS** mesure la gravité *potentielle* d'une faille. Il ne dit pas si elle est **réellement
+exploitée**. Deux sources complémentaires, utilisées en entreprise, répondent à cette question — on les
+croise avec le CVSS pour une priorisation moderne.
+
+- **KEV (CISA)** — *Known Exploited Vulnerabilities* : le catalogue des failles **activement exploitées**
+  dans la nature. C'est **binaire** : une CVE y est ou non. Si elle y est → **priorité absolue**.
+- **EPSS (FIRST)** — *Exploit Prediction Scoring System* : une **probabilité** (0 à 1) que la faille soit
+  exploitée dans les **30 jours**. Répond à « va-t-elle être exploitée ? », là où le CVSS dit « à quel
+  point serait-ce grave ? ».
+
+```bash
+# EPSS : probabilité d'exploitation sous 30 jours (champs epss + percentile)
+curl -s "https://api.first.org/data/v1/epss?cve=CVE-2011-2523" | jq '.data[]'
+
+# KEV : la CVE figure-t-elle au catalogue CISA des failles activement exploitées ?
+curl -s https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json \
+  | jq '.vulnerabilities[] | select(.cveID=="CVE-2011-2523")'
+#   → résultat vide = absente du KEV ; sinon = exploitée dans la nature, priorité maximale
+```
+
+> ℹ️ Ces requêtes ont besoin d'Internet (via le NAT). Hors ligne, utilisez les sites :
+> **first.org/epss** et le **catalogue CISA KEV** (`cisa.gov/known-exploited-vulnerabilities-catalog`).
+>
+> 💡 **À retenir :** *priorité = gravité (CVSS) × exploitation réelle (KEV/EPSS)*. Une faille **9.8**
+> que personne n'exploite peut attendre derrière une **7.5** déjà présente dans le KEV. Pour chacune de
+> vos 5 failles, notez donc **si elle est dans le KEV** et son **score EPSS**.
+
 ---
 
 ## Livrable
 
-**Top 5 des vulnérabilités** de la cible, classées par **CVSS décroissant** :
+**Top 5 des vulnérabilités** de la cible, classées par **gravité et exploitation réelle** :
 
-| # | Service / version | CVE | CVSS | Sévérité | Confirmée par |
-| --- | --- | --- | --- | --- | --- |
-| 1 | | | | | |
+| # | Service / version | CVE | CVSS (vX) | KEV ? | EPSS | Sévérité | Confirmée par |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | | | | | | | |
 
 + **le faux positif écarté** et la raison.
++ Une ligne de commentaire sur l'ordre : **le CVSS seul suffit-il**, ou KEV/EPSS changent-ils la priorité ?
 
 À reporter dans [`grille-compte-rendu.md`](grille-compte-rendu.md). Ce top 5 est la **feuille de route
 du TP 2**.
