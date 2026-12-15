@@ -121,6 +121,12 @@ curl -s https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabi
 > ℹ️ Ces requêtes ont besoin d'Internet (via le NAT). Hors ligne, utilisez les sites :
 > **first.org/epss** et le **catalogue CISA KEV** (`cisa.gov/known-exploited-vulnerabilities-catalog`).
 >
+> ⚠️ **Un KEV vide ne veut PAS dire « sûre ».** Le catalogue CISA est **curé** et récent (démarré fin
+> 2021, directive BOD 22-01) : il ne contient pas toutes les failles historiquement exploitées. Exemple
+> concret : `CVE-2011-2523` (backdoor vsftpd) est **absente du KEV**, alors que son **EPSS vaut ≈ 0,98
+> (98 %, percentile 99,9)** — quasi-certitude d'exploitation. Même piège qu'en Partie A : l'absence d'une
+> source ne prouve rien. On lit **KEV *et* EPSS**, pas l'un ou l'autre.
+>
 > 💡 **À retenir :** *priorité = gravité (CVSS) × exploitation réelle (KEV/EPSS)*. Une faille **9.8**
 > que personne n'exploite peut attendre derrière une **7.5** déjà présente dans le KEV. Pour chacune de
 > vos 5 failles, notez donc **si elle est dans le KEV** et son **score EPSS**.
